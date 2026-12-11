@@ -95,6 +95,12 @@ footer small{color:var(--muted);font-family:Verdana,Geneva,sans-serif;font-size:
   .hero h1{font-size:1.9rem}
   .navlinks a:not(.sub-btn){display:none}
 }
+
+/* visit counter badge (once per visitor per day) */
+.vcb{display:inline-flex;align-items:stretch;vertical-align:middle;border-radius:4px;overflow:hidden;height:20px;font:11px/20px Verdana,Geneva,DejaVu Sans,sans-serif;direction:ltr}
+.vcb[hidden]{display:none}
+.vcb .vcb-l{background:#1d2138;color:#fff;padding:0 6px;font-weight:700;letter-spacing:.2px}
+.vcb .vcb-n{background:#f0c75e;color:#333;padding:0 7px;min-width:26px;text-align:center;font-weight:700}
 </style>
 </head>
 <body>
@@ -295,7 +301,7 @@ footer small{color:var(--muted);font-family:Verdana,Geneva,sans-serif;font-size:
     </div>
     <div class="counter">
       <span>Visitors:</span>
-      <img src="https://hits.sh/asfourelgnena.github.io/storybook.svg?label=visitors&color=f0c75e&labelColor=1d2138" alt="visitor counter" loading="lazy">
+      <span class="vcb" id="vcb" hidden><span class="vcb-l">visitors</span><span class="vcb-n" id="vcb-n">0</span></span>
     </div>
     <small>&copy; 2026 Storybook Adventures. Stories by Ethan Marlowe. All rights reserved.</small>
   </div>
@@ -320,5 +326,26 @@ window.addEventListener('scroll', function(){
 });
 btn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
 </script>
+<script>
+(function(){
+  var box=document.getElementById('vcb'),num=document.getElementById('vcb-n');
+  if(!box||!num||!window.fetch){return}
+  var KEY='vc_day_storybook';
+  function f(n){return String(n)}
+  function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+  var t=today(),seen=null;
+  try{seen=localStorage.getItem(KEY)}catch(e){}
+  var url='https://abacus.jasoncameron.dev/'+(seen===t?'get':'hit')+'/storybook/visits';
+  fetch(url,{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(d){
+      if(!d||typeof d.value!=='number'||!isFinite(d.value)){return}
+      num.textContent=f(d.value);
+      box.hidden=false;
+      if(seen!==t){try{localStorage.setItem(KEY,t)}catch(e){}}
+    })
+    .catch(function(){});
+})();
+</script>
 </body>
-</html>
+  </html>
