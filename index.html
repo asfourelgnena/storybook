@@ -93,7 +93,11 @@ footer small{color:var(--muted);font-family:Verdana,Geneva,sans-serif;font-size:
 
 @media(max-width:640px){
   .hero h1{font-size:1.9rem}
-  .navlinks a:not(.sub-btn){display:none}
+  .navlinks a:not(.sub-btn){display:inline;}
+
+  .nav{flex-wrap:wrap}
+  .navlinks{width:100%;margin-left:0;justify-content:center;flex-wrap:wrap;overflow:visible}
+  .navlinks a{white-space:nowrap}
 }
 
 /* visit counter badge (once per visitor per day) */
@@ -106,8 +110,8 @@ footer small{color:var(--muted);font-family:Verdana,Geneva,sans-serif;font-size:
 
 <header>
   <div class="wrap nav">
-    <img src="https://yt3.googleusercontent.com/S8pbZ_RBTxTjgaFISK8ZtgOzO3FZ4H_5GK93xT2g_fMuQx0JU7wSvJGeG64swaVwpUc3zq6M=s900-c-k-c0x00ffffff-no-rj" alt="Storybook Adventures">
-    <div class="brand">Storybook <span>Adventures</span></div>
+    <a href="./" style="color:inherit;text-decoration:none"><img src="https://yt3.googleusercontent.com/S8pbZ_RBTxTjgaFISK8ZtgOzO3FZ4H_5GK93xT2g_fMuQx0JU7wSvJGeG64swaVwpUc3zq6M=s900-c-k-c0x00ffffff-no-rj" alt="Storybook Adventures"></a>
+    <a href="./" style="color:inherit;text-decoration:none"><div class="brand">Storybook <span>Adventures</span></div></a>
     <nav class="navlinks">
       <a href="#legends">True Legends</a>
       <a href="#tales">Ghost Stories</a>
